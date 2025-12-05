@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,4 +16,17 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::prefix('products')->group(function () {
+    // GET /products -> Muestra todos los productos
+    Route::get('/', [ProductController::class, 'index']);
+
+    // POST /products -> Crea un nuevo producto
+    Route::post('/', [ProductController::class, 'store']);
+
+    // GET /products/{id} -> Muestra un producto específico
+    Route::get('/{id}', [ProductController::class, 'show']);
+
+
 });
