@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ReportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,3 +17,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Ruta normal
+Route::resource('reports', ReportController::class);
+
+// Ruta extra para exportar
+Route::get('reports/export/csv', [ReportController::class, 'export'])->name('reports.export');
